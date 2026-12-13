@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CakeRouteImport } from './routes/cake'
+import { Route as FinalRouteImport } from './routes/final'
+import { Route as GardenRouteImport } from './routes/garden'
+import { Route as LetterRouteImport } from './routes/letter'
+import { Route as QuizRouteImport } from './routes/quiz'
+import { Route as ReasonsRouteImport } from './routes/reasons'
+import { Route as SpecialRouteImport } from './routes/special'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CakeRoute = CakeRouteImport.update({
+  id: '/cake',
+  path: '/cake',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FinalRoute = FinalRouteImport.update({
+  id: '/final',
+  path: '/final',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GardenRoute = GardenRouteImport.update({
+  id: '/garden',
+  path: '/garden',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LetterRoute = LetterRouteImport.update({
+  id: '/letter',
+  path: '/letter',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuizRoute = QuizRouteImport.update({
+  id: '/quiz',
+  path: '/quiz',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReasonsRoute = ReasonsRouteImport.update({
+  id: '/reasons',
+  path: '/reasons',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SpecialRoute = SpecialRouteImport.update({
+  id: '/special',
+  path: '/special',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/cake': typeof CakeRoute
+  '/final': typeof FinalRoute
+  '/garden': typeof GardenRoute
+  '/letter': typeof LetterRoute
+  '/quiz': typeof QuizRoute
+  '/reasons': typeof ReasonsRoute
+  '/special': typeof SpecialRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cake': typeof CakeRoute
+  '/final': typeof FinalRoute
+  '/garden': typeof GardenRoute
+  '/letter': typeof LetterRoute
+  '/quiz': typeof QuizRoute
+  '/reasons': typeof ReasonsRoute
+  '/special': typeof SpecialRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/cake': typeof CakeRoute
+  '/final': typeof FinalRoute
+  '/garden': typeof GardenRoute
+  '/letter': typeof LetterRoute
+  '/quiz': typeof QuizRoute
+  '/reasons': typeof ReasonsRoute
+  '/special': typeof SpecialRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/cake'
+    | '/final'
+    | '/garden'
+    | '/letter'
+    | '/quiz'
+    | '/reasons'
+    | '/special'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/cake'
+    | '/final'
+    | '/garden'
+    | '/letter'
+    | '/quiz'
+    | '/reasons'
+    | '/special'
+  id:
+    | '__root__'
+    | '/'
+    | '/cake'
+    | '/final'
+    | '/garden'
+    | '/letter'
+    | '/quiz'
+    | '/reasons'
+    | '/special'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CakeRoute: typeof CakeRoute
+  FinalRoute: typeof FinalRoute
+  GardenRoute: typeof GardenRoute
+  LetterRoute: typeof LetterRoute
+  QuizRoute: typeof QuizRoute
+  ReasonsRoute: typeof ReasonsRoute
+  SpecialRoute: typeof SpecialRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cake': {
+      id: '/cake'
+      path: '/cake'
+      fullPath: '/cake'
+      preLoaderRoute: typeof CakeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/final': {
+      id: '/final'
+      path: '/final'
+      fullPath: '/final'
+      preLoaderRoute: typeof FinalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/garden': {
+      id: '/garden'
+      path: '/garden'
+      fullPath: '/garden'
+      preLoaderRoute: typeof GardenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/letter': {
+      id: '/letter'
+      path: '/letter'
+      fullPath: '/letter'
+      preLoaderRoute: typeof LetterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quiz': {
+      id: '/quiz'
+      path: '/quiz'
+      fullPath: '/quiz'
+      preLoaderRoute: typeof QuizRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reasons': {
+      id: '/reasons'
+      path: '/reasons'
+      fullPath: '/reasons'
+      preLoaderRoute: typeof ReasonsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/special': {
+      id: '/special'
+      path: '/special'
+      fullPath: '/special'
+      preLoaderRoute: typeof SpecialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CakeRoute: CakeRoute,
+  FinalRoute: FinalRoute,
+  GardenRoute: GardenRoute,
+  LetterRoute: LetterRoute,
+  QuizRoute: QuizRoute,
+  ReasonsRoute: ReasonsRoute,
+  SpecialRoute: SpecialRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

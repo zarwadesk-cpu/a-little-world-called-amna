@@ -1,3 +1,7 @@
+## Project decisions
+
+- Keep the eight birthday route files thin and render their scenes from `src/components/birthday-experience.tsx`, so shared navigation and interaction patterns stay consistent.
+
 <!-- LOVABLE:BEGIN -->
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
